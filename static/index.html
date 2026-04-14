@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumonia Detection AI | Chest X-Ray Analysis</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🫁</span>
+                <h1>Pneumo<span>AI</span></h1>
+            </div>
+            <p class="subtitle">Advanced Deep Learning Analysis for Chest X-Rays</p>
+        </header>
+
+        <section class="upload-section card">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <span class="upload-icon">📤</span>
+                    <h3>Upload Chest X-Ray</h3>
+                    <p>Drag and drop image or <span class="browse-btn">browse</span></p>
+                    <input type="file" id="file-input" hidden accept="image/*">
+                </div>
+            </div>
+        </section>
+
+        <section id="results-section" class="results-section hidden">
+            <div class="results-layout">
+                <div class="visual-panel card">
+                    <div class="image-comparison">
+                        <div class="image-box">
+                            <span class="label">Original X-Ray</span>
+                            <img id="original-preview" src="" alt="Original">
+                        </div>
+                        <div class="image-box">
+                            <span class="label">Grad-CAM Heatmap</span>
+                            <img id="gradcam-preview" src="" alt="Grad-CAM">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-panel card">
+                    <h2>Analysis Results</h2>
+                    <div class="prediction-box">
+                        <span class="res-label">Diagnosis:</span>
+                        <span id="prediction-text" class="res-value">---</span>
+                    </div>
+                    
+                    <div class="confidence-container">
+                        <div class="conf-labels">
+                            <span>Confidence</span>
+                            <span id="confidence-text">0%</span>
+                        </div>
+                        <div class="conf-bar-bg">
+                            <div id="confidence-fill" class="conf-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="expert-note">
+                        <p><strong>Note:</strong> This AI tool is for research assistance only. All findings must be reviewed by a board-certified radiologist.</p>
+                    </div>
+
+                    <button id="reset-btn" class="secondary-btn">New Analysis</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="loader" class="loader-overlay hidden">
+            <div class="spinner"></div>
+            <p>Analyzing morphology...</p>
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
